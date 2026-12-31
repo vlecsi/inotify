@@ -1,0 +1,33 @@
+  <mat-toolbar>
+      <mat-icon>dashboard</mat-icon>
+      <span class="title">Dashboard</span>
+      <span class="spacer"></span>
+      <button mat-button type="button" (click)="logout()">Kijelentkezés</button>
+    </mat-toolbar>
+ 
+    <mat-sidenav-container>
+      <mat-sidenav mode="side" opened>
+        <mat-nav-list>
+          @for (item of menu; track item.label) {
+            <button mat-list-item type="button"
+                    [activated]="active() === item"
+                    (click)="active.set(item)">
+              <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+              <span matListItemTitle>{{ item.label }}</span>
+            </button>
+          }
+        </mat-nav-list>
+      </mat-sidenav>
+ 
+      <mat-sidenav-content>
+        <main>
+          <h2>{{ active().label }}</h2>
+          <p>Itt jelenik meg a(z) „{{ active().label }}” oldal tartalma.</p>
+
+           <mat-progress-bar mode="determinate" value=50 />
+
+           <app-profile />
+
+        </main>
+      </mat-sidenav-content>
+    </mat-sidenav-container>

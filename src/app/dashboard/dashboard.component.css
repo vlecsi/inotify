@@ -1,0 +1,42 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+
+mat-toolbar {
+    background: var(--mat-sys-primary, #005cbb);
+    color: var(--mat-sys-on-primary, #fff);
+}
+
+mat-toolbar button {
+    color: inherit;
+}
+
+.title {
+    margin-left: .75rem;
+}
+
+.spacer {
+    flex: 1;
+}
+
+mat-sidenav-container {
+    flex: 1;
+}
+
+mat-sidenav {
+    width: 15rem;
+    padding: .75rem;
+    border: 0;
+    background: var(--mat-sys-surface-container-low, #f4f3f7);
+}
+
+mat-nav-list button {
+    margin-bottom: .25rem;
+    border-radius: 0.5rem;
+}
+
+main {
+    padding: 2rem;
+}
