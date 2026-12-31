@@ -1,0 +1,43 @@
+:host {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #14323f;
+}
+
+mat-card {
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+}
+
+header {
+    padding: 24px;
+    background: #1d4e5f;
+    color: #fff;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+header p {
+    margin: 4px 0 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px;
+}
+
+.error {
+    margin: -4px 0 8px;
+    color: #b3261e;
+    font-size: 0.8rem;
+}

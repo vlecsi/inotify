@@ -1,1 +1,47 @@
-<p>register works!</p>
+
+<div *ngIf="Mytest" style="background: red; color: white; width: 50%; padding: 16px; text-align: center;">Test Data</div>
+
+<mat-card *ngIf="!Mytest">
+      <header>
+        <h1>Regisztráció</h1>
+        <p>Hozd létre a fiókodat</p>
+      </header>
+ 
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Név</mat-label>
+          <input matInput formControlName="name" autocomplete="name" />
+          <mat-error>A név megadása kötelező</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline">
+          <mat-label>E-mail</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email" />
+          <mat-error>Érvényes e-mail-címet adj meg</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline">
+          <mat-label>Jelszó</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="new-password" />
+          <mat-error>Legalább 8 karakter</mat-error>
+        </mat-form-field>
+ 
+        <mat-form-field appearance="outline">
+          <mat-label>Jelszó újra</mat-label>
+          <input matInput type="password" formControlName="retype" autocomplete="new-password" />
+          <mat-error>Írd be újra a jelszót</mat-error>
+        </mat-form-field>
+        @if (form.hasError('mismatch') && form.controls.retype.touched) {
+          <p class="error" role="alert">A két jelszó nem egyezik</p>
+        }
+ 
+        <mat-form-field appearance="outline">
+          <mat-label>Hitelesítő kód</mat-label>
+          <input matInput formControlName="authCode" autocomplete="off" />
+          <mat-error>A kód megadása kötelező</mat-error>
+        </mat-form-field>
+ 
+        <button mat-flat-button type="submit">Regisztráció</button>
+        <a mat-button routerLink="/login">Van már fiókod? Belépés</a>
+      </form>
+    </mat-card>

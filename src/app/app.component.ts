@@ -4,10 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './login/login.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 
+
 import { RouterLink } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { ProfileComponent } from './profile/profile.component';
+import { CaptchaComponent } from './captcha/captcha.component';
 
 
 
@@ -22,6 +24,7 @@ import { ProfileComponent } from './profile/profile.component';
     LoginComponent,
     DashboardComponent,
     ProfileComponent,
+    CaptchaComponent,
     RouterLink, MatToolbarModule, MatButtonModule,
   ],
   templateUrl: './app.component.html',
