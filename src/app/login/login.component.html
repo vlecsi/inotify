@@ -8,9 +8,20 @@
       <h2>Örülünk, hogy újra itt vagy</h2>
     </aside>
  
+
+
     <main>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <h1>Belépés</h1>
+
+
+        @if (error()) {
+          <div class="error" role="alert">
+            <mat-icon>error</mat-icon>
+            <span>{{ error() }}</span>
+          </div>
+        }
+        
  
         <mat-form-field appearance="outline">
           <mat-label>E-mail</mat-label>
